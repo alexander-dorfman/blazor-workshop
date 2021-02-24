@@ -78,8 +78,8 @@
             .BeEquivalentTo(pizzaSpecials[0]);
     }
 
-    [Theory, AutoData]
-    public async Task When_Order_Is_Placed_Then_The_App_Should_Navigate_To_MyOrders_Page_For_The_Order(Order order)
+    [Fact]
+    public async Task When_Order_Is_Placed_Then_The_App_Should_Navigate_To_MyOrders_Page_For_The_Order()
     {
         // Arrange        
         var cut = Render(@<Index />);
