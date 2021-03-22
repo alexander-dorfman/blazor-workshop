@@ -45,7 +45,8 @@
 
     [Theory, AutoData]
     public async Task When_PlaceOrderButton_Is_Clicked_The_PlaceOrderApi_Endpoint_Is_Called_With_Order(
-        PizzaSpecial pizzaToOrder, Address deliveryAddress)
+        PizzaSpecial pizzaToOrder, 
+        Address deliveryAddress)
     {
         var expectedOrder = CreatePizzaSpecialOrder(pizzaToOrder, deliveryAddress);
         var cut = Render(@<Checkout/>);
@@ -112,8 +113,7 @@
         Services.AddSingleton<IPizzaApi, MissingAccessTokenPizzaApi>();
         var navMan = Services.GetRequiredService<NavigationManager>();
         CreatePizzaSpecialOrder(pizzaToOrder, deliveryAddress);
-        var cut = Render(@<Checkout/>
-    );
+        var cut = Render(@<Checkout/>);
         
         PlaceOrder(cut);
 
@@ -176,7 +176,7 @@
 
     private async Task VerifyApiHasReceivedOrderAsync(Order expectedOrder)
     {
-        var api = Services.GetRequiredService<FakePizzaApi>();
+        var api = Services.GetRequiredService<IPizzaApi>();
         var ordersWithStatus = await api.GetOrdersAsync();
         ordersWithStatus.Should().HaveCount(1);
         ordersWithStatus[0]
