@@ -93,8 +93,7 @@
                     </select>
                 </div>
                 <div class="toppings" diff:ignore></div>
-            </div>
-    );
+            </div>);
     }
 
     [Theory, AutoData]
@@ -220,5 +219,19 @@
         cut.Find(".btn-confirm").Click();
 
         onConfirmCalled.Should().BeTrue();
+    }
+
+    [Theory, AutoData]
+    public void Selecting_Topping_From_Dropdown_Adds_It_To_Pizza(Pizza pizza)
+    {
+        // Arrange - render ConfigurePizzaDialog with pizza passed to it.
+        pizza.Toppings.Clear();
+        var cut = Render(@<ConfigurePizzaDialog Pizza="pizza" />);
+
+        // Act - select the first topping
+        cut.Find(".toppings-group select").Change("1");
+
+        // Assert toppings collection in pizza is no longer empty
+        Assert.NotEmpty(pizza.Toppings);
     }
 }
