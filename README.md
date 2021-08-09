@@ -2,6 +2,8 @@
 
 Welcome to the Test-Driven-Development version of Blazor app building workshop! 
 
+> **NOTE: The code has been slight changed since the videos were recorded, and .NET SDK has updated to the latest .NET 6 preview. **
+
 What is Blazor? Blazor is a single-page app framework for building client-side web apps using .NET and WebAssembly. In this workshop we will build a complete Blazor app and learn about the various Blazor framework features along the way.
 
 This version of the workshop uses **[bUnit](https://bunit.egilhansen.com/)** test create tests for each part of the app while building it. To learn how, see the related video series on YouTube: http://bit.ly/tdd-blazing-pizza-workshop
