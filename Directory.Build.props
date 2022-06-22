@@ -1,10 +1,10 @@
 <Project>
   <PropertyGroup>
-    <AspNetCoreVersion>6.0.0-rc.1.*</AspNetCoreVersion>
-    <MicrosoftExtensionsVersion>6.0.0-rc.1.*</MicrosoftExtensionsVersion>
-    <BlazorVersion>6.0.0-rc.1.*</BlazorVersion>
-    <EntityFrameworkVersion>6.0.0-rc.1.*</EntityFrameworkVersion>
-    <SystemNetHttpJsonVersion>6.0.0-rc.1.*</SystemNetHttpJsonVersion>
+    <AspNetCoreVersion>6.0.6</AspNetCoreVersion>
+    <MicrosoftExtensionsVersion>6.0.0</MicrosoftExtensionsVersion>
+    <BlazorVersion>6.0.6</BlazorVersion>
+    <EntityFrameworkVersion>6.0.6</EntityFrameworkVersion>
+    <SystemNetHttpJsonVersion>6.0.0</SystemNetHttpJsonVersion>
   </PropertyGroup>
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
