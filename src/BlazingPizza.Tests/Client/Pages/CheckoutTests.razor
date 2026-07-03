@@ -1,4 +1,5 @@
-﻿@inherits TestContext
+﻿@using Bunit.Rendering
+@inherits BunitContext
 @code {
     public CheckoutTests()
     {
@@ -125,7 +126,7 @@
     [Fact]
     public void CheckoutPage_Requires_User_To_Be_Authorized()
     {
-        var cut = RenderComponent<Checkout>();
+        var cut = Render<Checkout>();
 
         cut.Instance
             .GetType()
@@ -137,7 +138,7 @@
     [Fact]
     public void CheckoutPage_Asks_Users_If_They_Want_Notifications_During_Initialization()
     {
-        var cut = RenderComponent<Checkout>();
+        var cut = Render<Checkout>();
 
         JSInterop.VerifyInvoke("blazorPushNotifications.requestSubscription");
     }
@@ -149,7 +150,7 @@
         JSInterop.Setup<NotificationSubscription>("blazorPushNotifications.requestSubscription")
             .SetResult(subscription);
 
-        var cut = RenderComponent<Checkout>();
+        var cut = Render<Checkout>();
 
         Services.GetRequiredService<FakePizzaApi>()
             .GetNotificationSubscriptions()
@@ -169,7 +170,12 @@
         return orderState.Order;
     }
 
-    private void PlaceOrder(IRenderedFragment cut)
+    // private void PlaceOrder(IRenderedFragment cut)
+    // {
+    //     cut.Find("form").Submit();
+    // }
+
+    private void PlaceOrder(IRenderedComponent<ContainerFragment> cut)
     {
         cut.Find("form").Submit();
     }

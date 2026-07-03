@@ -1,0 +1,20 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="../Directory.Build.props" />
+    <File Path="../Directory.Packages.props" />
+    <File Path="../global.json" />
+    <File Path="nuget.config" />
+  </Folder>
+  <Project Path="BlazingComponents/BlazingComponents.csproj" />
+  <Project Path="BlazingPizza.Client/BlazingPizza.Client.csproj" />
+  <Project Path="BlazingPizza.ComponentsLibrary/BlazingPizza.ComponentsLibrary.csproj" />
+  <Project Path="BlazingPizza.Server/BlazingPizza.Server.csproj" />
+  <Project Path="BlazingPizza.Shared/BlazingPizza.Shared.csproj" />
+  <Project Path="BlazingPizza.Tests/BlazingPizza.Tests.csproj" />
+  <Project Path="BlazorTestProject1/BlazorTestProject1.csproj" Id="7811dfdc-1000-4da3-af72-d73f374e86e6" />
+</Solution>
